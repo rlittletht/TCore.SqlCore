@@ -24,6 +24,7 @@ public interface ISqlReader
     public double GetDouble(int index);
     public Int64 GetInt64(int index);
     public DateTime GetDateTime(int index);
+    public bool GetBoolean(int index);
 
     public Int16? GetNullableInt16(int index);
     public Int32? GetNullableInt32(int index);
@@ -32,6 +33,7 @@ public interface ISqlReader
     public double? GetNullableDouble(int index);
     public Int64? GetNullableInt64(int index);
     public DateTime? GetNullableDateTime(int index);
+    public bool? GetNullableBoolean(int index);
 
     public bool IsDBNull(int index);
 

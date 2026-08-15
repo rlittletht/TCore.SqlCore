@@ -13,6 +13,12 @@ public class SqlSelect
     private string? m_sGroupBy;
     private string? m_sAs;
 
+    public SqlCommandTextInit ToCommandTextInit()
+    {
+        // no aliases to pass in since they were already expanded
+        return new SqlCommandTextInit(this.ToString(), null);
+    }
+
     public override string ToString()
     {
         string sBase = m_base ?? "";

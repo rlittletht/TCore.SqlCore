@@ -6,7 +6,6 @@ namespace TCore.SqlCore;
 
 public interface ISql
 {
-
     public bool InTransaction { get; }
 
     public ISqlTransaction? Transaction { get; }
@@ -14,12 +13,12 @@ public interface ISql
     public ISqlCommand CreateCommand();
     public ISqlReader CreateReader();
 
-    public void ExecuteNonQuery(
+    public int ExecuteNonQuery(
         string commandText,
         CustomizeCommandDelegate? customizeParams = null,
         TableAliases? aliases = null);
 
-    public void ExecuteNonQuery(
+    public int ExecuteNonQuery(
         SqlCommandTextInit commandText,
         CustomizeCommandDelegate? customizeParams = null);
 
@@ -30,11 +29,23 @@ public interface ISql
         TableAliases? aliases = null,
         CustomizeCommandDelegate? customizeDelegate = null) where T : new();
 
+    public T ExecuteDelegatedQuery<T>(
+        Guid crids,
+        SqlCommandTextInit commandText,
+        ISqlReader.DelegateReader<T> delegateReader,
+        CustomizeCommandDelegate? customizeDelegate = null) where T : new();
+
     public T ExecuteMultiSetDelegatedQuery<T>(
         Guid crids,
         string sQuery,
         ISqlReader.DelegateMultiSetReader<T> delegateReader,
         TableAliases? aliases = null,
+        CustomizeCommandDelegate? customizeDelegate = null) where T : new();
+
+    public T ExecuteMultiSetDelegatedQuery<T>(
+        Guid crids,
+        SqlCommandTextInit commandText,
+        ISqlReader.DelegateMultiSetReader<T> delegateReader,
         CustomizeCommandDelegate? customizeDelegate = null) where T : new();
 
     public ISqlReader ExecuteQuery(
@@ -43,9 +54,21 @@ public interface ISql
         TableAliases? aliases = null,
         CustomizeCommandDelegate? customizeDelegate = null);
 
-    public string SExecuteScalar(SqlCommandTextInit cmdText);
-    public int NExecuteScalar(SqlCommandTextInit cmdText);
-    public DateTime DttmExecuteScalar(SqlCommandTextInit cmdText);
+    public ISqlReader ExecuteQuery(
+        Guid crids,
+        SqlCommandTextInit commandText,
+        CustomizeCommandDelegate? customizeDelegate = null);
+
+    public string SExecuteScalar(
+        SqlCommandTextInit cmdText, CustomizeCommandDelegate? customizeParams = null);
+
+    public int NExecuteScalar(
+        SqlCommandTextInit cmdText, CustomizeCommandDelegate? customizeParams = null);
+
+    public T TExecuteScalar<T>(
+        SqlCommandTextInit cmdText, CustomizeCommandDelegate? customizeParams = null);
+
+    public DateTime DttmExecuteScalar(SqlCommandTextInit cmdText, CustomizeCommandDelegate? customizeParams = null);
 
     public void BeginExclusiveTransaction();
     public void BeginTransaction();
